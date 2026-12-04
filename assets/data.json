@@ -62,6 +62,7 @@
     "console": "https://starstack.run",
     "repo": "https://github.com/ZJDqtjs/StarStack",
     "repoPublic": false,
+    "commits": 162,
     "features": [
       "分布式视频转码",
       "Blender 3D 帧渲染",

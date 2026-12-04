@@ -138,14 +138,14 @@
     (p.highlights || []).forEach(function (h) {
       stats.appendChild(metricTile(h.label, h.value));
     });
-    // Star / Fork 由实时接口填；取不到先占位，绝不写 0
-    stats.appendChild(metricTile('Star', null));
-    stats.appendChild(metricTile('Fork', null));
+    /* StarStack 为私有仓库，star / fork 对外永远不可见，改用提交数作为活跃度指标 */
+    stats.appendChild(metricTile('提交数', p.commits));
 
     var repo = $('#prjRepo');
     repo.innerHTML = '';
     if (p.repo) {
-      repo.appendChild(el('span', null, '源码仓库暂未公开，恢复公开后此处自动出现 Star / Fork 实时数据'));
+      repo.textContent = '源码仓库为私有仓库，公开访问返回 404；' +
+        '提交数 ' + (p.commits != null ? p.commits : '—') + ' 只能手动同步，浏览器无法实时拉取';
     }
   }
 
@@ -157,7 +157,7 @@
     if (av && b.avatar) setAvatar('#biliAvatar', b.avatar, b.avatarRemote);
 
     setText('#biliName', b.name || 'Bilibili');
-    setText('#biliSub', 'UID ' + b.uid + ' · Lv' + (b.level || '—') +
+    setText('#biliSub', 'UID ' + b.uid +
       (b.vip ? ' · ' + b.vip : '') + (b.region ? ' · ' + b.region : ''));
     setText('#biliSign', b.sign || '');
 
@@ -170,8 +170,6 @@
     m.appendChild(metricTile('播放量', b.stats && b.stats.views));
     m.appendChild(metricTile('累计获赞', b.stats && b.stats.likes));
     m.appendChild(metricTile('投稿', b.stats && b.stats.archives));
-    m.appendChild(metricTile('弹幕量', b.stats && b.stats.danmaku));
-    m.appendChild(metricTile('关注', b.stats && b.stats.following));
 
     setText('#biliNote', b.note || '');
   }
@@ -195,9 +193,6 @@
     m.innerHTML = '';
     m.appendChild(metricTile('粉丝', d.stats && d.stats.fans));
     m.appendChild(metricTile('累计获赞', d.stats && d.stats.likes));
-    m.appendChild(metricTile('关注', d.stats && d.stats.following));
-    m.appendChild(metricTile('互关', d.stats && d.stats.mutual));
-    m.appendChild(metricTile('私密作品', d.stats && d.stats.privateWorks));
 
     setText('#dyNote', d.note || '');
   }
@@ -244,7 +239,6 @@
       changed = true;
     }
 
-    var tiles = $('#prjStats').querySelectorAll('.metric');
     if (live.repo) {
       var repoLine = $('#prjRepo');
       repoLine.innerHTML = '';
@@ -254,12 +248,6 @@
       a.rel = 'noopener noreferrer';
       repoLine.appendChild(a);
       repoLine.appendChild(el('span', null, ' · ' + (live.repo.language || '') + ' · ' + (live.repo.license ? live.repo.license.spdx_id : '')));
-
-      // 最后两块是 Star / Fork
-      var star = tiles[tiles.length - 2];
-      var fork = tiles[tiles.length - 1];
-      if (star) { star.querySelector('b').textContent = fmt(live.repo.stargazers_count) || '0'; star.querySelector('b').className = ''; }
-      if (fork) { fork.querySelector('b').textContent = fmt(live.repo.forks_count) || '0'; fork.querySelector('b').className = ''; }
       changed = true;
     }
 
