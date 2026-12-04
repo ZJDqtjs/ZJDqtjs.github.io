@@ -21,26 +21,35 @@
     "avatarRemote": "https://i2.hdslb.com/bfs/face/17dfa62e1cce7b50b007ac4317fede97f1cd4bc9.jpg",
     "sign": "Take me hand 相约青弹 正经认真 认准剑身！随缘更新，感谢支持！",
     "level": 6,
+    "vip": "大会员",
+    "region": "云南",
     "stats": {
       "fans": 1028,
-      "archives": 139,
-      "following": 537,
-      "views": null,
-      "likes": null
+      "views": 1472000,
+      "likes": 85000,
+      "archives": 157,
+      "danmaku": 1357,
+      "following": 537
     },
-    "note": "播放量与累计获赞被 B 站风控拦住，公开接口取不到；把真实数字填到 stats.views / stats.likes 即可显示"
+    "note": "数据取自 B 站 App 主页与创作中心（2026-12-04）；播放量、获赞为 App 显示的取整值，公开接口有风控无法自动抓取"
   },
   "douyin": {
-    "name": null,
+    "name": "正经的青弹剑身",
+    "douyinId": "ZJDqtjs152335148",
     "secUid": "MS4wLjABAAAANvkYRXMJE05M4LKv6HuU6hLKXyAitVQYRvOSUrJ6Nn0",
     "profile": "https://www.douyin.com/user/MS4wLjABAAAANvkYRXMJE05M4LKv6HuU6hLKXyAitVQYRvOSUrJ6Nn0",
     "share": "https://v.douyin.com/Fr1a4922M7w/",
+    "avatar": "assets/img/douyin-avatar.jpg",
+    "sign": "Take me hand 相约青弹 正经认真 认准剑身",
+    "region": "云南·昭通",
     "stats": {
-      "fans": null,
-      "likes": null,
-      "works": null
+      "fans": 1745,
+      "likes": 16000,
+      "following": 343,
+      "mutual": 25,
+      "privateWorks": 32
     },
-    "note": "抖音接口必须带签名，公开抓取拿不到数据；昵称与真实数字填到 name / stats 即可显示"
+    "note": "数据取自抖音 App 主页（2026-12-04）；抖音接口必须带签名，公开抓取拿不到，只能手动同步"
   },
   "discord": {
     "profile": "https://discord.gg/37tcNnvX8Y"

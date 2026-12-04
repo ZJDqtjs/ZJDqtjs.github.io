@@ -157,7 +157,8 @@
     if (av && b.avatar) setAvatar('#biliAvatar', b.avatar, b.avatarRemote);
 
     setText('#biliName', b.name || 'Bilibili');
-    setText('#biliSub', 'UID ' + b.uid + ' · Lv' + (b.level || '—'));
+    setText('#biliSub', 'UID ' + b.uid + ' · Lv' + (b.level || '—') +
+      (b.vip ? ' · ' + b.vip : '') + (b.region ? ' · ' + b.region : ''));
     setText('#biliSign', b.sign || '');
 
     var link = $('#biliLink');
@@ -166,11 +167,11 @@
     var m = $('#biliMetrics');
     m.innerHTML = '';
     m.appendChild(metricTile('粉丝', b.stats && b.stats.fans));
-    m.appendChild(metricTile('投稿', b.stats && b.stats.archives));
-    m.appendChild(metricTile('关注', b.stats && b.stats.following));
-    m.appendChild(metricTile('等级', b.level));
     m.appendChild(metricTile('播放量', b.stats && b.stats.views));
     m.appendChild(metricTile('累计获赞', b.stats && b.stats.likes));
+    m.appendChild(metricTile('投稿', b.stats && b.stats.archives));
+    m.appendChild(metricTile('弹幕量', b.stats && b.stats.danmaku));
+    m.appendChild(metricTile('关注', b.stats && b.stats.following));
 
     setText('#biliNote', b.note || '');
   }
@@ -179,9 +180,13 @@
     var d = data.douyin;
     if (!d) return;
 
+    var dav = $('#dyAvatar');
+    if (dav && d.avatar) setAvatar('#dyAvatar', d.avatar, null);
+
     setText('#dyName', d.name || '抖音主页');
-    setText('#dySub', d.name ? '抖音' : '昵称待确认 · 抖音');
-    setText('#dySign', '简介待确认');
+    setText('#dySub', (d.douyinId ? '抖音号 ' + d.douyinId : '昵称待确认') +
+      (d.region ? ' · ' + d.region : ''));
+    setText('#dySign', d.sign || '');
 
     var link = $('#dyLink');
     link.href = d.profile;
@@ -190,7 +195,9 @@
     m.innerHTML = '';
     m.appendChild(metricTile('粉丝', d.stats && d.stats.fans));
     m.appendChild(metricTile('累计获赞', d.stats && d.stats.likes));
-    m.appendChild(metricTile('作品', d.stats && d.stats.works));
+    m.appendChild(metricTile('关注', d.stats && d.stats.following));
+    m.appendChild(metricTile('互关', d.stats && d.stats.mutual));
+    m.appendChild(metricTile('私密作品', d.stats && d.stats.privateWorks));
 
     setText('#dyNote', d.note || '');
   }
