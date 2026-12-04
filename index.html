@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2a5b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%237dd3fc' font-family='sans-serif'%3E%E9%9D%92%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://avatars.githubusercontent.com">
 <link rel="preconnect" href="https://i2.hdslb.com">
-<link rel="stylesheet" href="assets/style.css?v=20261204-1">
+<link rel="stylesheet" href="assets/style.css?v=20261204-2">
 </head>
 <body>
 <main class="shell">
@@ -37,8 +37,6 @@
       </div>
 
       <nav class="links" id="linkList" aria-label="平台入口"></nav>
-
-      <p class="profile__meta" id="ghMeta"></p>
     </section>
   </aside>
 
@@ -48,7 +46,10 @@
     <article class="glass panel project">
       <div class="project__head">
         <div class="project__id">
-          <span class="project__badge">项目</span>
+          <div class="project__badges">
+            <span class="project__badge">项目</span>
+            <span class="project__commits" id="prjCommits"></span>
+          </div>
           <h2 id="prjTitle">星栈算力 StarStack</h2>
           <p class="project__tagline" id="prjTagline"></p>
         </div>
@@ -61,10 +62,6 @@
       <p class="project__desc" id="prjDesc"></p>
 
       <ul class="chips" id="prjFeatures"></ul>
-
-      <div class="project__stats" id="prjStats"></div>
-
-      <p class="project__repo" id="prjRepo"></p>
     </article>
 
     <div class="channel-grid">
@@ -79,7 +76,6 @@
         </header>
         <p class="channel__sign" id="biliSign"></p>
         <div class="metrics" id="biliMetrics"></div>
-        <p class="channel__note" id="biliNote"></p>
       </article>
 
       <article class="glass panel channel" id="cardDouyin">
@@ -93,7 +89,6 @@
         </header>
         <p class="channel__sign" id="dySign"></p>
         <div class="metrics" id="dyMetrics"></div>
-        <p class="channel__note" id="dyNote"></p>
       </article>
     </div>
 
@@ -106,6 +101,6 @@
   <span>GitHub Pages 静态托管 · 数据源自公开接口与本地快照</span>
 </footer>
 
-<script src="assets/app.js?v=20261204-1"></script>
+<script src="assets/app.js?v=20261204-2"></script>
 </body>
 </html>

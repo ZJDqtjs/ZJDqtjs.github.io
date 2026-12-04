@@ -117,8 +117,6 @@
       a.appendChild(el('span', null, l.label));
       box.appendChild(a);
     });
-
-    setText('#ghMeta', 'GitHub 加入于 ' + (gh.joined || '—') + ' · 数据优先取 GitHub 公开接口');
   }
 
   function renderProject(data) {
@@ -140,19 +138,11 @@
       chips.appendChild(el('li', null, f));
     });
 
-    var stats = $('#prjStats');
-    stats.innerHTML = '';
-    (p.highlights || []).forEach(function (h) {
-      stats.appendChild(metricTile(h.label, h.value));
-    });
-    /* StarStack 为私有仓库，star / fork 对外永远不可见，改用提交数作为活跃度指标 */
-    stats.appendChild(metricTile('提交数', p.commits));
-
-    var repo = $('#prjRepo');
-    repo.innerHTML = '';
-    if (p.repo) {
-      repo.textContent = '源码仓库为私有仓库，公开访问返回 404；' +
-        '提交数 ' + (p.commits != null ? p.commits : '—') + ' 只能手动同步，浏览器无法实时拉取';
+    /* 提交数放在卡片顶部 */
+    var commits = $('#prjCommits');
+    if (commits) {
+      commits.textContent = p.commits != null ? (fmt(p.commits) + ' 次提交') : '';
+      commits.style.display = p.commits != null ? '' : 'none';
     }
   }
 
@@ -177,8 +167,6 @@
     m.appendChild(metricTile('播放量', b.stats && b.stats.views));
     m.appendChild(metricTile('累计获赞', b.stats && b.stats.likes));
     m.appendChild(metricTile('投稿', b.stats && b.stats.archives));
-
-    setText('#biliNote', b.note || '');
   }
 
   function renderDouyin(data) {
@@ -200,8 +188,6 @@
     m.innerHTML = '';
     m.appendChild(metricTile('粉丝', d.stats && d.stats.fans));
     m.appendChild(metricTile('累计获赞', d.stats && d.stats.likes));
-
-    setText('#dyNote', d.note || '');
   }
 
   function renderFoot(data, live) {
@@ -246,14 +232,6 @@
     }
 
     if (live.repo) {
-      var repoLine = $('#prjRepo');
-      repoLine.innerHTML = '';
-      var a = el('a', null, '源码 ' + live.repo.full_name);
-      a.href = live.repo.html_url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      repoLine.appendChild(a);
-      repoLine.appendChild(el('span', null, ' · ' + (live.repo.language || '') + ' · ' + (live.repo.license ? live.repo.license.spdx_id : '')));
       changed = true;
     }
 
