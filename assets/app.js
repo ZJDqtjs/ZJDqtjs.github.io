@@ -80,7 +80,7 @@
     var gh = data.github;
 
     var avatar = $('#ghAvatar');
-    if (avatar && gh.avatar) setAvatar('#ghAvatar', gh.avatar, gh.avatarRemote);
+    if (avatar && gh.icon) setAvatar('#ghAvatar', gh.icon, gh.avatar);
 
     setText('#ghName', gh.name || gh.login);
     setText('#ghHandle', '@' + gh.login);
@@ -154,7 +154,7 @@
     if (!b) return;
 
     var av = $('#biliAvatar');
-    if (av && b.avatar) setAvatar('#biliAvatar', b.avatar, b.avatarRemote);
+    if (av && b.icon) setAvatar('#biliAvatar', b.icon, b.avatar);
 
     setText('#biliName', b.name || 'Bilibili');
     setText('#biliSub', 'UID ' + b.uid +
@@ -179,7 +179,7 @@
     if (!d) return;
 
     var dav = $('#dyAvatar');
-    if (dav && d.avatar) setAvatar('#dyAvatar', d.avatar, null);
+    if (dav && d.icon) setAvatar('#dyAvatar', d.icon, d.avatar);
 
     setText('#dyName', d.name || '抖音主页');
     setText('#dySub', (d.douyinId ? '抖音号 ' + d.douyinId : '昵称待确认') +
@@ -230,7 +230,6 @@
 
     if (live.user) {
       var u = live.user;
-      if (u.avatar_url) setAvatar('#ghAvatar', u.avatar_url, gh.avatar);
       if (u.name) setText('#ghName', u.name);
       if (u.bio) setText('#ghBio', u.bio);
       setText('#ghRepos', fmt(u.public_repos) || '—');
