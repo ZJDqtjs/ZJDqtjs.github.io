@@ -47,6 +47,13 @@
     if (primary) img.src = primary;
   }
 
+  /* 头像来源：avatarMode=photo 用个人照片，=icon 用平台 app 图标；加载失败时回退 */
+  function pickAvatar(cfg) {
+    if (!cfg) return [null, null];
+    if (cfg.avatarMode === 'photo') return [cfg.avatar, cfg.avatarRemote];
+    return [cfg.icon || cfg.avatar, cfg.avatar || cfg.avatarRemote];
+  }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -79,8 +86,8 @@
   function renderProfile(data) {
     var gh = data.github;
 
-    var avatar = $('#ghAvatar');
-    if (avatar && gh.icon) setAvatar('#ghAvatar', gh.icon, gh.avatar);
+    var ga = pickAvatar(gh);
+    setAvatar('#ghAvatar', ga[0], ga[1]);
 
     setText('#ghName', gh.name || gh.login);
     setText('#ghHandle', '@' + gh.login);
@@ -153,8 +160,8 @@
     var b = data.bilibili;
     if (!b) return;
 
-    var av = $('#biliAvatar');
-    if (av && b.icon) setAvatar('#biliAvatar', b.icon, b.avatar);
+    var ba = pickAvatar(b);
+    setAvatar('#biliAvatar', ba[0], ba[1]);
 
     setText('#biliName', b.name || 'Bilibili');
     setText('#biliSub', 'UID ' + b.uid +
@@ -178,8 +185,8 @@
     var d = data.douyin;
     if (!d) return;
 
-    var dav = $('#dyAvatar');
-    if (dav && d.icon) setAvatar('#dyAvatar', d.icon, d.avatar);
+    var da = pickAvatar(d);
+    setAvatar('#dyAvatar', da[0], da[1]);
 
     setText('#dyName', d.name || '抖音主页');
     setText('#dySub', (d.douyinId ? '抖音号 ' + d.douyinId : '昵称待确认') +
