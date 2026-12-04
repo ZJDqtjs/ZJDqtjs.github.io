@@ -1,13 +1,118 @@
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>html自动跳转</title>
-    <meta http-equiv="refresh" content="0;url=http://8.155.162.219:8082">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正经的青弹剑身 · 个人引导页</title>
+<meta name="description" content="正经的青弹剑身的个人引导页：GitHub 主页、星栈算力 StarStack 项目，以及 B 站、抖音、Discord 等平台入口与数据卡片。">
+<meta name="theme-color" content="#071633">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="正经的青弹剑身 · 个人引导页">
+<meta property="og:description" content="GitHub · 星栈算力 StarStack · B 站 · 抖音 · Discord">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/136884860?s=460&v=4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2a5b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%237dd3fc' font-family='sans-serif'%3E%E9%9D%92%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://avatars.githubusercontent.com">
+<link rel="preconnect" href="https://i2.hdslb.com">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+  <span class="blob blob--1"></span>
+  <span class="blob blob--2"></span>
+  <span class="blob blob--3"></span>
+  <span class="grid-lines"></span>
+</div>
 
+<main class="shell">
+
+  <!-- ============ 左栏：GitHub 身份 + 平台入口 ============ -->
+  <aside class="col col--left">
+    <section class="glass panel profile">
+      <div class="avatar-wrap">
+        <img id="ghAvatar" class="avatar" alt="GitHub 头像">
+        <span class="avatar-ring" aria-hidden="true"></span>
+      </div>
+
+      <h1 class="profile__name" id="ghName">正经的青弹剑身</h1>
+      <p class="profile__handle" id="ghHandle">@ZJDqtjs</p>
+      <p class="profile__bio" id="ghBio">可爱捏</p>
+
+      <div class="stat-row" id="ghStats">
+        <div class="stat"><b id="ghRepos">—</b><span>仓库</span></div>
+        <div class="stat"><b id="ghFollowers">—</b><span>关注者</span></div>
+        <div class="stat"><b id="ghFollowing">—</b><span>关注中</span></div>
+      </div>
+
+      <nav class="links" id="linkList" aria-label="平台入口"></nav>
+
+      <p class="profile__meta" id="ghMeta"></p>
+    </section>
+  </aside>
+
+  <!-- ============ 右栏：项目 + 平台数据 ============ -->
+  <section class="col col--right">
+
+    <article class="glass panel project">
+      <div class="project__head">
+        <div class="project__id">
+          <span class="project__badge">项目</span>
+          <h2 id="prjTitle">星栈算力 StarStack</h2>
+          <p class="project__tagline" id="prjTagline"></p>
+        </div>
+        <div class="project__cta">
+          <a class="btn btn--primary" id="prjSite" href="#">项目主页 ↗</a>
+          <a class="btn btn--ghost" id="prjConsole" href="#">在线控制台 ↗</a>
+        </div>
+      </div>
+
+      <p class="project__desc" id="prjDesc"></p>
+
+      <ul class="chips" id="prjFeatures"></ul>
+
+      <div class="project__stats" id="prjStats"></div>
+
+      <p class="project__repo" id="prjRepo"></p>
+    </article>
+
+    <div class="channel-grid">
+      <article class="glass panel channel" id="cardBilibili">
+        <header class="channel__head">
+          <img class="channel__avatar" id="biliAvatar" alt="B站头像">
+          <div class="channel__id">
+            <h3 id="biliName">Bilibili</h3>
+            <p id="biliSub"></p>
+          </div>
+          <a class="channel__go" id="biliLink" href="#" target="_blank" rel="noopener">主页 ↗</a>
+        </header>
+        <p class="channel__sign" id="biliSign"></p>
+        <div class="metrics" id="biliMetrics"></div>
+        <p class="channel__note" id="biliNote"></p>
+      </article>
+
+      <article class="glass panel channel" id="cardDouyin">
+        <header class="channel__head">
+          <span class="channel__avatar channel__avatar--glyph" id="dyGlyph">抖</span>
+          <div class="channel__id">
+            <h3 id="dyName">抖音</h3>
+            <p id="dySub"></p>
+          </div>
+          <a class="channel__go" id="dyLink" href="#" target="_blank" rel="noopener">主页 ↗</a>
+        </header>
+        <p class="channel__sign" id="dySign"></p>
+        <div class="metrics" id="dyMetrics"></div>
+        <p class="channel__note" id="dyNote"></p>
+      </article>
+    </div>
+
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="footStamp"></span>
+  <span class="foot__dot">·</span>
+  <span>GitHub Pages 静态托管 · 数据源自公开接口与本地快照</span>
+</footer>
+
+<script src="assets/app.js"></script>
 </body>
-
 </html>
-
-

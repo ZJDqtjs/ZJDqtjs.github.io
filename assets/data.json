@@ -1,0 +1,70 @@
+{
+  "updatedAt": "2026-12-04",
+  "github": {
+    "login": "ZJDqtjs",
+    "name": "正经的青弹剑身",
+    "bio": "可爱捏",
+    "avatar": "assets/img/gh-avatar.png",
+    "avatarRemote": "https://avatars.githubusercontent.com/u/136884860?s=460&v=4",
+    "profile": "https://github.com/ZJDqtjs",
+    "repos": 19,
+    "followers": 2,
+    "following": 2,
+    "joined": "2023-06",
+    "repoFullName": "ZJDqtjs/StarStack"
+  },
+  "bilibili": {
+    "name": "正经的青弹剑身",
+    "uid": "1880231681",
+    "profile": "https://space.bilibili.com/1880231681",
+    "avatar": "assets/img/bili-avatar.jpg",
+    "avatarRemote": "https://i2.hdslb.com/bfs/face/17dfa62e1cce7b50b007ac4317fede97f1cd4bc9.jpg",
+    "sign": "Take me hand 相约青弹 正经认真 认准剑身！随缘更新，感谢支持！",
+    "level": 6,
+    "stats": {
+      "fans": 1028,
+      "archives": 139,
+      "following": 537,
+      "views": null,
+      "likes": null
+    },
+    "note": "播放量与累计获赞被 B 站风控拦住，公开接口取不到；把真实数字填到 stats.views / stats.likes 即可显示"
+  },
+  "douyin": {
+    "name": null,
+    "secUid": "MS4wLjABAAAANvkYRXMJE05M4LKv6HuU6hLKXyAitVQYRvOSUrJ6Nn0",
+    "profile": "https://www.douyin.com/user/MS4wLjABAAAANvkYRXMJE05M4LKv6HuU6hLKXyAitVQYRvOSUrJ6Nn0",
+    "share": "https://v.douyin.com/Fr1a4922M7w/",
+    "stats": {
+      "fans": null,
+      "likes": null,
+      "works": null
+    },
+    "note": "抖音接口必须带签名，公开抓取拿不到数据；昵称与真实数字填到 name / stats 即可显示"
+  },
+  "discord": {
+    "profile": "https://discord.gg/37tcNnvX8Y"
+  },
+  "project": {
+    "title": "星栈算力 StarStack",
+    "tagline": "把闲置机器变成可交易的算力",
+    "desc": "双边闲置算力共享交易平台。按量调用分布式视频转码、Blender 渲染、AI 推理网关、IPv6 云主机与远程编译，由 Broker 统一完成切片调度、双 SHA-256 校验、租约容错与按秒结算。",
+    "site": "https://home.starstack.run",
+    "console": "https://starstack.run",
+    "repo": "https://github.com/ZJDqtjs/StarStack",
+    "repoPublic": false,
+    "features": [
+      "分布式视频转码",
+      "Blender 3D 帧渲染",
+      "PR / FCPXML 时间线",
+      "AI 模型推理网关",
+      "IPv6 云主机共享",
+      "分布式源码编译打包"
+    ],
+    "highlights": [
+      { "label": "核心场景", "value": "6" },
+      { "label": "平台分成", "value": "90:10" },
+      { "label": "实测加速", "value": "1.45×" }
+    ]
+  }
+}
