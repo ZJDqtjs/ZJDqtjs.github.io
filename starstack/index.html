@@ -18,7 +18,10 @@
         --accent: #818cf8; --accent-soft: rgba(129,140,248,.14); --ok: #22c55e;
       }
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: rgba(100,116,139,.25) transparent; }
+    *::-webkit-scrollbar { width: 6px; height: 0; }
+    *::-webkit-scrollbar-thumb { background: rgba(100,116,139,.28); border-radius: 99px; }
+    *::-webkit-scrollbar-track { background: transparent; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans", "Malgun Gothic", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
     .top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--card) 86%, transparent); border-bottom: 1px solid var(--hair); }
     .top-in { max-width: 880px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -40,9 +43,9 @@
     .card-head { display: flex; align-items: center; gap: 10px; }
     .num { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); color: #fff; display: grid; place-items: center; font: 700 12px var(--mono); flex: 0 0 26px; }
     .card h2 { margin: 0; font-size: 16px; font-weight: 700; }
-    .cmdrow { display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 14px; border-radius: 10px; background: var(--inset); border: 1px solid var(--hair); }
+    .cmdrow { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; border-radius: 10px; background: var(--inset); border: 1px solid var(--hair); }
     .cmdrow .lbl { flex: 0 0 92px; font-size: 12px; font-weight: 650; color: var(--mute); }
-    .cmdrow code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 500 12.5px var(--mono); color: var(--ink); }
+    .cmdrow code { flex: 1; min-width: 0; white-space: pre-wrap; word-break: break-all; overflow-wrap: anywhere; font: 500 12.5px/1.55 var(--mono); color: var(--ink); }
     .copy { flex: 0 0 auto; height: 30px; padding: 0 13px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 650; cursor: pointer; }
     .copy:hover { opacity: .9; }
     .copy.ok { background: var(--ok); }
