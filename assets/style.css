@@ -44,16 +44,26 @@ body {
                system-ui, -apple-system, "Noto Sans SC", sans-serif;
   color: var(--ink);
   background-color: #eaf5fd;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 背景插画层：独立固定层承载。
+   不用 background-attachment: fixed —— iOS Safari 会把它退化成相对文档定位，
+   页面一长插画就被放大、角色挤出画面。 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     linear-gradient(180deg, rgba(247, 252, 255, .58) 0%, rgba(233, 245, 253, .68) 45%, rgba(220, 236, 251, .76) 100%),
     url("img/background.jpg");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  background-attachment: fixed;
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
 /* ---------- 玻璃基类 ---------- */
@@ -131,10 +141,9 @@ body {
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  animation: spin 16s linear infinite;
+  /* 方形描边配方形图标，保持静止才能严丝合缝对齐 */
+  animation: none;
 }
-
-@keyframes spin { to { transform: rotate(360deg); } }
 
 .profile__name {
   margin: 0;
@@ -513,7 +522,7 @@ body {
 
 @media (max-width: 520px) {
   /* 竖屏时把背景图定位到右侧，让角色留在画面内；白纱调淡，插画透出玻璃 */
-  body {
+  body::before {
     background-position: right center;
     background-image:
       linear-gradient(180deg, rgba(247, 252, 255, .30) 0%, rgba(233, 245, 253, .38) 45%, rgba(220, 236, 251, .48) 100%),
@@ -531,6 +540,5 @@ body {
 
 /* ---------- 无障碍与降级 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .avatar-ring { animation: none; }
   .fade-in { animation: none; }
 }
