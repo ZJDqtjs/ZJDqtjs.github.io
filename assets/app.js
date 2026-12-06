@@ -238,6 +238,31 @@
     return changed;
   }
 
+  /* ---------- 纯享背景开关 ---------- */
+  function initBgToggle() {
+    var btn = $('#bgToggle');
+    if (!btn) return;
+    var label = $('.bg-toggle__label', btn);
+
+    function setPure(on) {
+      document.body.classList.toggle('bg-pure', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (label) label.textContent = on ? '显示卡片' : '纯享背景';
+    }
+
+    btn.addEventListener('click', function () {
+      setPure(!document.body.classList.contains('bg-pure'));
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('bg-pure')) {
+        setPure(false);
+      }
+    });
+  }
+
+  initBgToggle();
+
   /* ---------- 启动 ---------- */
   function boot(data) {
     renderProfile(data);
