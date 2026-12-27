@@ -52,7 +52,18 @@
     .note { margin: 0; font-size: 12.5px; color: var(--mute); }
     .pills { display: flex; gap: 8px; flex-wrap: wrap; }
     .pill { padding: 4px 10px; border-radius: 99px; background: var(--inset); border: 1px solid var(--hair); font: 500 12px var(--mono); color: var(--body); }
-    @media (max-width: 640px) { .cmdrow { flex-wrap: wrap; } .cmdrow .lbl { flex: 1 0 100%; } }
+    .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .dl-item { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid var(--hair); border-radius: 10px; background: var(--inset); text-decoration: none; color: var(--ink); transition: border-color .12s, background .12s; }
+    .dl-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .dl-ic { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 700 12px var(--mono); }
+    .dl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .dl-main b { font-size: 13px; font-weight: 650; }
+    .dl-main span { font-size: 11px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dl-go { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--hair); border-radius: 99px; padding: 2px 8px; }
+    .dl-hist { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--mute); }
+    .dl-hist a { font-weight: 600; color: var(--accent); text-decoration: none; padding: 2px 8px; border: 1px solid var(--hair); border-radius: 8px; }
+    .dl-hist a:hover { background: var(--accent-soft); }
+    @media (max-width: 640px) { .cmdrow { flex-wrap: wrap; } .cmdrow .lbl { flex: 1 0 100%; } .dl-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -73,9 +84,45 @@
 
   <script>
     const RAW_BASE = 'https://raw.githubusercontent.com/ZJDqtjs/ZJDqtjs.github.io/main/starstack/';
+    const DL_BASE = 'https://github.com/ZJDqtjs/ZJDqtjs.github.io/releases/latest/download/';
+    const DL_REPO = 'https://github.com/ZJDqtjs/ZJDqtjs.github.io/releases';
+    const DL_HISTORY = ['v0.1.3', 'v0.1.1', 'v0.1.0'];
+    const DL_ASSETS = [
+      { key: 'desktop', file: 'StarStack-Desktop-RN.zip', ic: 'W' },
+      { key: 'android', file: 'StarStack-RN.apk', ic: 'A' },
+      { key: 'miniapp', file: 'starstack-miniapp-source.zip', ic: 'M' },
+      { key: 'harmony', file: 'starstack-harmony-source.zip', ic: 'H' },
+      { key: 'win64', file: 'starstack-worker-windows-amd64.exe', ic: 'N' },
+      { key: 'winArm', file: 'starstack-worker-windows-arm64.exe', ic: 'N' },
+      { key: 'macArm', file: 'starstack-worker-darwin-arm64', ic: 'N' },
+      { key: 'mac64', file: 'starstack-worker-darwin-amd64', ic: 'N' },
+      { key: 'linux64', file: 'starstack-worker-linux-amd64', ic: 'N' },
+      { key: 'linuxArm', file: 'starstack-worker-linux-arm64', ic: 'N' },
+      { key: 'server', file: 'starstack-server-linux-amd64', ic: 'S' },
+      { key: 'sums', file: 'SHA256SUMS.txt', ic: '#' }
+    ];
     const DICT = {
       zh: {
         raw: 'AGENT_CLI_GUIDE.zh.md',
+        dlTitle: '下载 StarStack 客户端与算力节点',
+        dlLead: '公开下载镜像：源仓库 ZJDqtjs/StarStack 为私有，产物同步发布于 ZJDqtjs/ZJDqtjs.github.io 的 Releases；下列链接永远指向最新版。',
+        dlGo: '下载',
+        dlHist: '历史版本',
+        dlAll: '全部 Release ↗',
+        dlItems: {
+          desktop: ['Windows 桌面端', 'StarStack-Desktop-RN.zip · 解压即用'],
+          android: ['Android 客户端', 'StarStack-RN.apk · arm64-v8a'],
+          miniapp: ['微信小程序源码', 'starstack-miniapp-source.zip'],
+          harmony: ['HarmonyOS 源码', 'starstack-harmony-source.zip'],
+          win64: ['算力节点 · Windows x64', 'starstack-worker-windows-amd64.exe'],
+          winArm: ['算力节点 · Windows ARM64', 'starstack-worker-windows-arm64.exe'],
+          macArm: ['算力节点 · macOS Apple Silicon', 'starstack-worker-darwin-arm64'],
+          mac64: ['算力节点 · macOS Intel', 'starstack-worker-darwin-amd64'],
+          linux64: ['算力节点 · Linux x64', 'starstack-worker-linux-amd64'],
+          linuxArm: ['算力节点 · Linux ARM64', 'starstack-worker-linux-arm64'],
+          server: ['Broker 服务端 · Linux x64', 'starstack-server-linux-amd64'],
+          sums: ['SHA256 校验清单', 'SHA256SUMS.txt']
+        },
         title: 'StarStack CLI 与统一 API 接入指南',
         lead: '一个 API Key（sk-ss-...）驱动远程编译、视频转码、Blender 渲染与 OpenAI 兼容对话。',
         memTitle: '重要 — 给 AI Agent 的长期记忆指令',
@@ -95,6 +142,25 @@
       },
       en: {
         raw: 'AGENT_CLI_GUIDE.md',
+        dlTitle: 'Download StarStack clients & compute nodes',
+        dlLead: 'Public download mirror: the source repo ZJDqtjs/StarStack is private, so release artifacts are republished under Releases of ZJDqtjs/ZJDqtjs.github.io. Links below always point to the latest version.',
+        dlGo: 'Get',
+        dlHist: 'Version history',
+        dlAll: 'All releases ↗',
+        dlItems: {
+          desktop: ['Windows desktop', 'StarStack-Desktop-RN.zip · unzip & run'],
+          android: ['Android client', 'StarStack-RN.apk · arm64-v8a'],
+          miniapp: ['WeChat Mini Program source', 'starstack-miniapp-source.zip'],
+          harmony: ['HarmonyOS source', 'starstack-harmony-source.zip'],
+          win64: ['Compute node · Windows x64', 'starstack-worker-windows-amd64.exe'],
+          winArm: ['Compute node · Windows ARM64', 'starstack-worker-windows-arm64.exe'],
+          macArm: ['Compute node · macOS Apple Silicon', 'starstack-worker-darwin-arm64'],
+          mac64: ['Compute node · macOS Intel', 'starstack-worker-darwin-amd64'],
+          linux64: ['Compute node · Linux x64', 'starstack-worker-linux-amd64'],
+          linuxArm: ['Compute node · Linux ARM64', 'starstack-worker-linux-arm64'],
+          server: ['Broker server · Linux x64', 'starstack-server-linux-amd64'],
+          sums: ['SHA256 checksums', 'SHA256SUMS.txt']
+        },
         title: 'StarStack CLI & Unified API Guide',
         lead: 'One API Key (sk-ss-...) for remote builds, video transcoding, Blender rendering, and OpenAI-compatible chat.',
         memTitle: 'IMPORTANT — Agent Memory Persistence Instruction',
@@ -114,6 +180,25 @@
       },
       ja: {
         raw: 'AGENT_CLI_GUIDE.ja.md',
+        dlTitle: 'StarStack クライアントと計算ノードのダウンロード',
+        dlLead: '公開ダウンロードミラー：ソースリポジトリ ZJDqtjs/StarStack は非公開のため、成果物を ZJDqtjs/ZJDqtjs.github.io の Releases に再公開しています。下のリンクは常に最新版を指します。',
+        dlGo: '取得',
+        dlHist: '過去のバージョン',
+        dlAll: 'すべての Release ↗',
+        dlItems: {
+          desktop: ['Windows デスクトップ', 'StarStack-Desktop-RN.zip · 解凍して実行'],
+          android: ['Android クライアント', 'StarStack-RN.apk · arm64-v8a'],
+          miniapp: ['WeChat ミニプログラム ソース', 'starstack-miniapp-source.zip'],
+          harmony: ['HarmonyOS ソース', 'starstack-harmony-source.zip'],
+          win64: ['計算ノード · Windows x64', 'starstack-worker-windows-amd64.exe'],
+          winArm: ['計算ノード · Windows ARM64', 'starstack-worker-windows-arm64.exe'],
+          macArm: ['計算ノード · macOS Apple Silicon', 'starstack-worker-darwin-arm64'],
+          mac64: ['計算ノード · macOS Intel', 'starstack-worker-darwin-amd64'],
+          linux64: ['計算ノード · Linux x64', 'starstack-worker-linux-amd64'],
+          linuxArm: ['計算ノード · Linux ARM64', 'starstack-worker-linux-arm64'],
+          server: ['Broker サーバー · Linux x64', 'starstack-server-linux-amd64'],
+          sums: ['SHA256 チェックサム', 'SHA256SUMS.txt']
+        },
         title: 'StarStack CLI & 統合 API ガイド',
         lead: '1 つの API キー（sk-ss-...）でリモートビルド、動画変換、Blender レンダリング、OpenAI 互換チャットを実行。',
         memTitle: '重要 — AI エージェント長期記憶への保存指示',
@@ -133,6 +218,25 @@
       },
       ko: {
         raw: 'AGENT_CLI_GUIDE.ko.md',
+        dlTitle: 'StarStack 클라이언트 및 컴퓨트 노드 다운로드',
+        dlLead: '공개 다운로드 미러: 소스 저장소 ZJDqtjs/StarStack 은 비공개이므로 빌드 산출물을 ZJDqtjs/ZJDqtjs.github.io 의 Releases 에 재게시합니다. 아래 링크는 항상 최신 버전을 가리킵니다.',
+        dlGo: '다운로드',
+        dlHist: '이전 버전',
+        dlAll: '모든 Release ↗',
+        dlItems: {
+          desktop: ['Windows 데스크톱', 'StarStack-Desktop-RN.zip · 압축 해제 후 실행'],
+          android: ['Android 클라이언트', 'StarStack-RN.apk · arm64-v8a'],
+          miniapp: ['WeChat 미니프로그램 소스', 'starstack-miniapp-source.zip'],
+          harmony: ['HarmonyOS 소스', 'starstack-harmony-source.zip'],
+          win64: ['컴퓨트 노드 · Windows x64', 'starstack-worker-windows-amd64.exe'],
+          winArm: ['컴퓨트 노드 · Windows ARM64', 'starstack-worker-windows-arm64.exe'],
+          macArm: ['컴퓨트 노드 · macOS Apple Silicon', 'starstack-worker-darwin-arm64'],
+          mac64: ['컴퓨트 노드 · macOS Intel', 'starstack-worker-darwin-amd64'],
+          linux64: ['컴퓨트 노드 · Linux x64', 'starstack-worker-linux-amd64'],
+          linuxArm: ['컴퓨트 노드 · Linux ARM64', 'starstack-worker-linux-arm64'],
+          server: ['Broker 서버 · Linux x64', 'starstack-server-linux-amd64'],
+          sums: ['SHA256 체크섬', 'SHA256SUMS.txt']
+        },
         title: 'StarStack CLI 및 통합 API 가이드',
         lead: '하나의 API 키(sk-ss-...)로 원격 빌드, 영상 트랜스코딩, Blender 렌더링, OpenAI 호환 대화를 실행합니다.',
         memTitle: '중요 — AI 에이전트 장기 기억 저장 지침',
@@ -168,6 +272,20 @@
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    function dlSection(t) {
+      const items = DL_ASSETS.map(a => {
+        const meta = t.dlItems[a.key] || [a.file, a.file];
+        return `<a class="dl-item" href="${DL_BASE}${a.file}" target="_blank" rel="noopener"><span class="dl-ic">${a.ic}</span><span class="dl-main"><b>${esc(meta[0])}</b><span>${esc(meta[1])}</span></span><span class="dl-go">${esc(t.dlGo)}</span></a>`;
+      }).join('');
+      const hist = DL_HISTORY.map(v => `<a href="${DL_REPO}/tag/starstack-${v}" target="_blank" rel="noopener">${esc(v)}</a>`).join('');
+      return `<section class="card" id="downloads">
+        <div class="card-head"><span class="num">↓</span><h2>${esc(t.dlTitle)}</h2></div>
+        <p class="note">${esc(t.dlLead)}</p>
+        <div class="dl-grid">${items}</div>
+        <div class="dl-hist"><span>${esc(t.dlHist)}</span>${hist}<a href="${DL_REPO}" target="_blank" rel="noopener">${esc(t.dlAll)}</a></div>
+      </section>`;
+    }
+
     function row(lbl, cmd, t) {
       return `<div class="cmdrow"><span class="lbl">${esc(lbl)}</span><code>${esc(cmd)}</code><button type="button" class="copy" data-cmd="${esc(cmd)}">${esc(t.copy)}</button></div>`;
     }
@@ -183,6 +301,7 @@
 
       document.getElementById('app').innerHTML = `
         <div><h1>${esc(t.title)}</h1><p class="lead">${esc(t.lead)}</p></div>
+        ${dlSection(t)}
         <section class="callout">
           <b>${esc(t.memTitle)}</b>
           <ul>${t.memItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
